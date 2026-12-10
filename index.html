@@ -1,58 +1,82 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Full-Wave Bridge Rectifier — Interactive ITI Electrical Lab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>3D Full-Wave Bridge Rectifier — Bright ITI Lab</title>
   <style>
-    /* =====================================================================
-       1. RESET & BASE THEME (100% INLINE, NO EXTERNAL CDNS)
-       ===================================================================== */
+    /* =========================================================================
+       1. BRIGHT ENERGETIC DAYLIGHT STUDIO THEME (100% INLINE, ZERO CDNs)
+       ========================================================================= */
+    :root {
+      --bg-top: #eef6ff;
+      --bg-bot: #fff8f0;
+      --card-bg: #ffffff;
+      --card-border: #dbeafe;
+      --navy: #0f172a;
+      --slate: #475569;
+      --muted: #64748b;
+      --cyan: #0284c7;
+      --cyan-light: #e0f2fe;
+      --orange: #ff6b00;
+      --orange-light: #ffedd5;
+      --emerald: #10b981;
+      --emerald-light: #d1fae5;
+      --coral: #f43f5e;
+      --coral-light: #ffe4e6;
+      --amber: #f59e0b;
+      --amber-light: #fef3c7;
+      --shadow-soft: 0 10px 28px -6px rgba(15, 23, 42, 0.1), 0 4px 10px -4px rgba(2, 132, 199, 0.08);
+      --shadow-btn: 0 4px 12px rgba(2, 132, 199, 0.25);
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: #0f172a;
-      color: #f1f5f9;
-      line-height: 1.5;
+      background: linear-gradient(155deg, var(--bg-top) 0%, #f8fbff 48%, var(--bg-bot) 100%);
+      color: var(--navy);
+      min-height: 100vh;
       overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
+      line-height: 1.45;
     }
 
-    .container {
-      max-width: 1180px;
+    .app-shell {
+      max-width: 1120px;
       margin: 0 auto;
       padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    /* Cards */
-    .card {
-      background-color: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 16px;
-      padding: 14px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
-    }
-
-    /* Header */
-    .header {
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
 
+    /* Elevated 3D-Feel White Cards */
+    .card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--card-border);
+      border-radius: 20px;
+      padding: 14px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    /* =========================================================================
+       2. TOP BAR & LANGUAGE SWITCHER
+       ========================================================================= */
+    .top-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
     @media (min-width: 768px) {
-      .container {
-        padding: 18px;
-      }
-      .header {
+      .app-shell { padding: 18px; gap: 16px; }
+      .top-bar {
         flex-direction: row;
         align-items: center;
         justify-content: space-between;
@@ -65,78 +89,84 @@
       gap: 12px;
     }
 
-    .brand-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #38bdf8, #10b981);
+    .brand-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #ff6b00 0%, #f59e0b 55%, #0284c7 100%);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.35);
+      box-shadow: 0 6px 16px rgba(255, 107, 0, 0.35);
+      color: #ffffff;
     }
 
-    .brand-icon svg {
-      width: 24px;
-      height: 24px;
-      color: #0f172a;
+    .brand-badge svg {
+      width: 26px;
+      height: 26px;
     }
 
     .brand h1 {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: #ffffff;
-      letter-spacing: -0.01em;
+      font-size: 1.18rem;
+      font-weight: 900;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
     }
 
     .brand p {
-      font-size: 0.8rem;
-      color: #94a3b8;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--slate);
+      margin-top: 2px;
     }
 
-    /* Language Switcher */
-    .lang-group {
+    .lang-pill-group {
       display: inline-flex;
-      background-color: #0f172a;
-      border: 1px solid #334155;
-      border-radius: 12px;
-      padding: 4px;
-      gap: 4px;
+      background: #f1f5f9;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 3px;
+      gap: 3px;
       align-self: flex-start;
     }
 
     .lang-btn {
       border: none;
       background: transparent;
-      color: #94a3b8;
-      font-size: 0.8rem;
-      font-weight: 600;
-      padding: 7px 12px;
-      border-radius: 8px;
+      color: var(--slate);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 7px 11px;
+      border-radius: 10px;
       cursor: pointer;
-      transition: background-color 0.2s, color 0.2s;
+      transition: all 0.2s ease;
     }
 
     .lang-btn.active {
-      background-color: #38bdf8;
-      color: #0f172a;
+      background: linear-gradient(135deg, #0284c7, #0ea5e9);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(2, 132, 199, 0.35);
     }
 
-    /* Main Workspace Grid */
-    .workspace-grid {
+    /* =========================================================================
+       3. MAIN 3D WORKSPACE & INTERACTIVE TILT CONTAINER
+       ========================================================================= */
+    .main-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 14px;
+      gap: 12px;
     }
 
     @media (min-width: 960px) {
-      .workspace-grid {
+      .main-grid {
         grid-template-columns: 7fr 5fr;
+        align-items: start;
       }
     }
 
-    .card-header {
+    .section-head {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -145,815 +175,1654 @@
       margin-bottom: 10px;
     }
 
-    .card-title {
-      font-size: 0.85rem;
-      font-weight: 700;
+    .section-title {
+      font-size: 0.82rem;
+      font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      color: #e2e8f0;
-    }
-
-    /* Live Cycle Badge */
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 4px 11px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      border: 1px solid transparent;
-    }
-
-    .badge-pos {
-      background-color: rgba(56, 189, 248, 0.15);
-      color: #7dd3fc;
-      border-color: rgba(56, 189, 248, 0.45);
-    }
-
-    .badge-neg {
-      background-color: rgba(251, 191, 36, 0.15);
-      color: #fcd34d;
-      border-color: rgba(251, 191, 36, 0.45);
-    }
-
-    .badge-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-    }
-
-    .badge-pos .badge-dot {
-      background-color: #38bdf8;
-    }
-
-    .badge-neg .badge-dot {
-      background-color: #fbbf24;
-    }
-
-    /* Canvas Wrappers (Fixed Aspect Ratio, Never Blank on Mobile) */
-    .canvas-box {
-      background-color: #020617;
-      border: 1px solid #334155;
-      border-radius: 12px;
-      overflow: hidden;
-      width: 100%;
-    }
-
-    canvas {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    /* Legend */
-    .legend {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 10px 18px;
-      margin-top: 10px;
-      font-size: 0.75rem;
-      color: #94a3b8;
-    }
-
-    .legend-item {
+      color: var(--navy);
       display: flex;
       align-items: center;
       gap: 6px;
     }
 
-    .dot-green {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      background-color: #34d399;
-      box-shadow: 0 0 8px #34d399;
-    }
-
-    .dot-red {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      background-color: #f43f5e;
-    }
-
-    .dot-blue {
-      width: 14px;
-      height: 6px;
+    .cycle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
       border-radius: 999px;
-      background-color: #38bdf8;
+      font-size: 0.74rem;
+      font-weight: 800;
+      transition: all 0.2s ease;
     }
 
-    /* Waveforms Stack */
-    .wave-stack {
+    .cycle-pill.pos {
+      background: var(--cyan-light);
+      color: #0369a1;
+      border: 1.5px solid #7dd3fc;
+    }
+
+    .cycle-pill.neg {
+      background: var(--orange-light);
+      color: #c2410c;
+      border: 1.5px solid #fdba74;
+    }
+
+    .pulse-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+    }
+    .cycle-pill.pos .pulse-dot { background: var(--cyan); box-shadow: 0 0 8px var(--cyan); }
+    .cycle-pill.neg .pulse-dot { background: var(--orange); box-shadow: 0 0 8px var(--orange); }
+
+    /* 3D Perspective Stage */
+    .stage-3d-wrapper {
+      perspective: 1100px;
+      width: 100%;
+      touch-action: none; /* Smooth drag-to-tilt on mobile */
+      user-select: none;
+    }
+
+    .stage-3d-inner {
+      width: 100%;
+      aspect-ratio: 16 / 10.5;
+      min-height: 245px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #e0f2fe 0%, #f8fafc 55%, #fff7ed 100%);
+      border: 2px solid #bae6fd;
+      box-shadow: inset 0 2px 12px rgba(2, 132, 199, 0.1), 0 12px 24px -8px rgba(15, 23, 42, 0.14);
+      overflow: hidden;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: grab;
+    }
+
+    .stage-3d-inner:active {
+      cursor: grabbing;
+    }
+
+    .stage-3d-inner canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .drag-hint {
+      position: absolute;
+      bottom: 8px;
+      right: 10px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid #cbd5e1;
+      color: var(--slate);
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      pointer-events: none;
+      backdrop-filter: blur(4px);
+    }
+
+    /* Live Dynamic Status Banner directly under 3D Board */
+    .live-banner {
+      margin-top: 10px;
+      border-radius: 14px;
+      padding: 10px 12px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 4px;
+      border: 1.5px solid #bae6fd;
+      background: linear-gradient(135deg, #f0f9ff 0%, #ffffff 100%);
+      transition: all 0.25s ease;
     }
 
-    .wave-panel {
-      background-color: #0f172a;
-      border: 1px solid #334155;
-      border-radius: 12px;
-      padding: 10px;
+    .live-banner.neg-mode {
+      border-color: #fed7aa;
+      background: linear-gradient(135deg, #fff7ed 0%, #ffffff 100%);
     }
 
-    .wave-meta {
+    .banner-top {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 6px;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .banner-desc {
       font-size: 0.78rem;
       font-weight: 600;
+      color: var(--slate);
     }
 
-    .text-cyan { color: #38bdf8; }
-    .text-emerald { color: #34d399; }
-    .text-rose { color: #fb7185; }
-    .text-muted { color: #94a3b8; }
-
-    .mono-pill {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.72rem;
-      padding: 2px 8px;
-      border-radius: 6px;
-      background-color: rgba(56, 189, 248, 0.12);
-      color: #7dd3fc;
-      border: 1px solid rgba(56, 189, 248, 0.25);
+    .banner-desc-hi {
+      font-size: 0.74rem;
+      color: var(--muted);
     }
 
-    .dc-tag {
-      font-size: 0.72rem;
-      padding: 2px 8px;
-      border-radius: 6px;
-      background-color: rgba(16, 185, 129, 0.15);
-      color: #6ee7b7;
-      border: 1px solid rgba(16, 185, 129, 0.35);
-    }
-
-    /* Controls Bar */
-    .controls-grid {
+    /* =========================================================================
+       4. COMPACT THUMB-FRIENDLY MOBILE CONTROL DOCK
+       ========================================================================= */
+    .control-dock {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 12px;
-      align-items: center;
+      gap: 10px;
     }
 
     @media (min-width: 768px) {
-      .controls-grid {
-        grid-template-columns: 1.3fr 2fr 2.4fr 2fr;
+      .control-dock {
+        grid-template-columns: 1.1fr 1.6fr 2fr 1.4fr 1.1fr;
+        align-items: center;
       }
     }
 
-    .btn-primary {
-      width: 100%;
-      display: flex;
+    .dock-row-mobile {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 768px) {
+      .dock-row-mobile {
+        display: contents;
+      }
+    }
+
+    .btn-action {
+      border: none;
+      border-radius: 14px;
+      padding: 11px 14px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 12px 16px;
-      border-radius: 12px;
-      border: none;
-      background-color: #38bdf8;
-      color: #0f172a;
-      font-size: 0.9rem;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.3);
+      gap: 7px;
+      transition: transform 0.12s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
 
-    .btn-primary:active {
-      transform: scale(0.98);
+    .btn-action:active {
+      transform: scale(0.96);
     }
 
-    .control-box {
-      background-color: #0f172a;
-      border: 1px solid #334155;
-      border-radius: 12px;
-      padding: 10px 12px;
+    .btn-play {
+      background: linear-gradient(135deg, #0284c7, #0ea5e9);
+      color: #ffffff;
+      box-shadow: 0 5px 14px rgba(2, 132, 199, 0.35);
     }
 
-    .control-label-row {
+    .btn-cap {
+      background: #f1f5f9;
+      color: var(--navy);
+      border: 1.5px solid #cbd5e1;
+    }
+
+    .btn-cap.on {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+      border-color: #059669;
+      box-shadow: 0 5px 14px rgba(16, 185, 129, 0.35);
+    }
+
+    .btn-view {
+      background: #fff7ed;
+      color: #c2410c;
+      border: 1.5px solid #fdba74;
+    }
+
+    .btn-view.active-3d {
+      background: linear-gradient(135deg, #ff6b00, #f59e0b);
+      color: #ffffff;
+      border-color: #ea580c;
+      box-shadow: 0 5px 14px rgba(255, 107, 0, 0.3);
+    }
+
+    .slider-box {
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 8px 12px;
+    }
+
+    .slider-head {
       display: flex;
       justify-content: space-between;
-      font-size: 0.78rem;
-      font-weight: 600;
-      margin-bottom: 6px;
-      color: #cbd5e1;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--slate);
+      margin-bottom: 4px;
+    }
+
+    .slider-val {
+      color: var(--cyan);
     }
 
     input[type="range"] {
       width: 100%;
-      accent-color: #38bdf8;
+      accent-color: var(--orange);
       cursor: pointer;
     }
 
-    .mode-group {
+    .cycle-pills {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 4px;
-      background-color: #0f172a;
-      border: 1px solid #334155;
-      border-radius: 12px;
-      padding: 4px;
+      background: #f1f5f9;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 3px;
     }
 
-    .mode-btn {
+    .mode-pill {
       border: none;
       background: transparent;
-      color: #94a3b8;
-      font-size: 0.78rem;
-      font-weight: 600;
+      color: var(--slate);
+      font-size: 0.75rem;
+      font-weight: 800;
       padding: 8px 4px;
-      border-radius: 8px;
+      border-radius: 10px;
       cursor: pointer;
+      transition: all 0.2s ease;
     }
 
-    .mode-btn.active {
-      background-color: #38bdf8;
-      color: #0f172a;
+    .mode-pill.active {
+      background: var(--navy);
+      color: #ffffff;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.25);
     }
 
-    /* Capacitor Toggle Row */
-    .toggle-row {
+    /* =========================================================================
+       5. DUAL OSCILLOSCOPE WAVEFORMS & NUMERIC METRICS
+       ========================================================================= */
+    .wave-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .wave-box {
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 10px;
+    }
+
+    .wave-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      background-color: #0f172a;
-      border: 1px solid #334155;
-      border-radius: 12px;
-      padding: 10px 12px;
-    }
-
-    .toggle-title {
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: #e2e8f0;
-    }
-
-    .toggle-sub {
-      font-size: 0.7rem;
-      color: #94a3b8;
-    }
-
-    .switch-btn {
-      width: 48px;
-      height: 26px;
-      border-radius: 999px;
-      border: none;
-      background-color: #475569;
-      position: relative;
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: background-color 0.2s;
-    }
-
-    .switch-btn.on {
-      background-color: #10b981;
-    }
-
-    .switch-knob {
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background-color: #ffffff;
-      position: absolute;
-      top: 3px;
-      left: 3px;
-      transition: transform 0.2s;
-    }
-
-    .switch-btn.on .switch-knob {
-      transform: translateX(22px);
-    }
-
-    /* Bottom Status & Explanation Grid */
-    .info-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-
-    @media (min-width: 960px) {
-      .info-grid {
-        grid-template-columns: 5fr 7fr;
-      }
-    }
-
-    .status-boxes {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .stat-card {
-      background-color: #0f172a;
-      border: 1px solid #334155;
-      border-radius: 12px;
-      padding: 10px 12px;
-    }
-
-    .stat-card.green {
-      background-color: rgba(16, 185, 129, 0.1);
-      border-color: rgba(16, 185, 129, 0.35);
-    }
-
-    .stat-card.red {
-      background-color: rgba(244, 63, 94, 0.1);
-      border-color: rgba(244, 63, 94, 0.35);
-    }
-
-    .stat-label {
-      font-size: 0.68rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: #94a3b8;
-    }
-
-    .stat-val {
-      font-size: 0.95rem;
+      margin-bottom: 6px;
+      font-size: 0.76rem;
       font-weight: 800;
-      margin-top: 3px;
     }
 
-    .exp-list {
-      list-style: none;
+    .wave-canvas-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 4.8;
+      min-height: 105px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      overflow: hidden;
+    }
+
+    .wave-canvas-wrap canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .metric-chip {
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 8px 10px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      font-size: 0.86rem;
-      color: #cbd5e1;
     }
 
-    .exp-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
+    .metric-chip.emerald {
+      background: var(--emerald-light);
+      border-color: #6ee7b7;
     }
 
-    .exp-bullet {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      margin-top: 7px;
-      flex-shrink: 0;
+    .metric-chip.orange {
+      background: var(--orange-light);
+      border-color: #fdba74;
     }
 
-    .exp-hi-sub {
-      font-size: 0.78rem;
-      color: #94a3b8;
+    .metric-lbl {
+      font-size: 0.65rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--slate);
+    }
+
+    .metric-val {
+      font-size: 0.88rem;
+      font-weight: 900;
+      color: var(--navy);
       margin-top: 2px;
     }
 
-    .takeaway {
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px solid #334155;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: #6ee7b7;
+    .tag-chip {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--emerald-light);
+      color: #047857;
+      border: 1px solid #6ee7b7;
+    }
+
+    .tag-chip.cyan {
+      background: var(--cyan-light);
+      color: #0369a1;
+      border-color: #7dd3fc;
     }
   </style>
 </head>
 <body>
-  <div class="container">
+  <div class="app-shell">
 
-    <!-- Header & Language Switcher -->
-    <header class="card header">
+    <!-- TOP BAR & 3-WAY LANGUAGE SWITCHER -->
+    <header class="card top-bar">
       <div class="brand">
-        <div class="brand-icon" aria-hidden="true">
-          <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <div class="brand-badge" aria-hidden="true">
+          <svg fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
           </svg>
         </div>
         <div>
-          <h1 id="app-title">Full-Wave Bridge Rectifier</h1>
-          <p id="app-subtitle">AC to DC Conversion — Interactive ITI Electrical Lab</p>
+          <h1 id="ui-title">3D Full-Wave Bridge Rectifier</h1>
+          <p id="ui-subtitle">AC to DC Conversion — Interactive ITI Electrical Studio</p>
         </div>
       </div>
 
-      <div class="lang-group" role="group" aria-label="Language Switcher">
+      <div class="lang-pill-group" role="group" aria-label="Language Switcher">
         <button id="lang-en" class="lang-btn" type="button">English</button>
         <button id="lang-hi" class="lang-btn" type="button">हिंदी</button>
         <button id="lang-both" class="lang-btn active" type="button">Both (Eng + हिंदी)</button>
       </div>
     </header>
 
-    <!-- Main Workspace: Circuit Diagram + Live Waveforms -->
-    <main class="workspace-grid">
+    <!-- COMPACT THUMB-FRIENDLY CONTROL DOCK -->
+    <section class="card control-dock">
+      <div class="dock-row-mobile">
+        <button id="playPauseBtn" class="btn-action btn-play" type="button">
+          <span id="playIcon">&#10074;&#10074;</span>
+          <span id="playText">Pause</span>
+        </button>
 
-      <!-- Circuit Diagram Card -->
+        <button id="viewToggleBtn" class="btn-action btn-view active-3d" type="button">
+          <span id="viewText">3D View</span>
+        </button>
+      </div>
+
+      <div class="slider-box">
+        <div class="slider-head">
+          <span id="ui-speed-lbl">Speed</span>
+          <span id="speedVal" class="slider-val">0.8x</span>
+        </div>
+        <input id="speedSlider" type="range" min="0.2" max="2.5" step="0.1" value="0.8" />
+      </div>
+
+      <div class="cycle-pills" role="group" aria-label="Cycle Lock">
+        <button id="mode-auto" class="mode-pill active" type="button">Auto</button>
+        <button id="mode-pos" class="mode-pill" type="button">+ Half</button>
+        <button id="mode-neg" class="mode-pill" type="button">- Half</button>
+      </div>
+
+      <button id="capToggleBtn" class="btn-action btn-cap" type="button">
+        <span id="capDot">&#9889;</span>
+        <span id="capText">Filter Cap: OFF</span>
+      </button>
+    </section>
+
+    <!-- MAIN WORKSPACE: 3D CIRCUIT BOARD + DUAL BRIGHT OSCILLOSCOPES -->
+    <main class="main-grid">
+
+      <!-- LEFT/TOP: 3D CIRCUIT BOARD & LIVE STATUS BANNER -->
       <section class="card">
-        <div class="card-header">
-          <span id="circuit-heading" class="card-title">Circuit Diagram (Diamond Bridge)</span>
-          <span id="cycle-badge" class="badge badge-pos">
-            <span class="badge-dot"></span>
-            <span id="cycle-badge-text">Positive Half-Cycle (+)</span>
+        <div class="section-head">
+          <span id="ui-board-title" class="section-title">3D Electronic Lab Board</span>
+          <span id="cycleBadge" class="cycle-pill pos">
+            <span class="pulse-dot"></span>
+            <span id="cycleBadgeText">Positive Half-Cycle (+)</span>
           </span>
         </div>
 
-        <div class="canvas-box">
-          <!-- Explicit width and height attributes ensure reliable rendering on Mobile Chrome -->
-          <canvas id="circuitCanvas" width="640" height="400"></canvas>
+        <div class="stage-3d-wrapper" id="stageWrapper">
+          <div class="stage-3d-inner" id="stage3D">
+            <canvas id="circuitCanvas"></canvas>
+            <div class="drag-hint" id="ui-drag-hint">Drag to tilt 3D</div>
+          </div>
         </div>
 
-        <div class="legend">
-          <div class="legend-item">
-            <span class="dot-green"></span>
-            <span id="legend-on">Diode ON (Forward Biased)</span>
+        <!-- LIVE DYNAMIC STATUS BANNER -->
+        <div class="live-banner" id="liveBanner">
+          <div class="banner-top">
+            <span id="bannerActive" style="color:#047857;">Active: D1 &amp; D2 (ON) | Blocked: D3 &amp; D4 (OFF)</span>
+            <span id="bannerLoad" style="color:#0284c7;">Load (RL): Always + to - &#8595;</span>
           </div>
-          <div class="legend-item">
-            <span class="dot-red"></span>
-            <span id="legend-off">Diode OFF (Reverse Biased)</span>
-          </div>
-          <div class="legend-item">
-            <span class="dot-blue"></span>
-            <span id="legend-flow">Current Flow (+ to -)</span>
-          </div>
+          <div id="bannerDesc" class="banner-desc"></div>
+          <div id="bannerDescHi" class="banner-desc-hi"></div>
         </div>
       </section>
 
-      <!-- Live Oscilloscope Waveforms Card -->
+      <!-- RIGHT/BOTTOM: DUAL BRIGHT OSCILLOSCOPES & NUMERIC BADGES -->
       <section class="card">
-        <div class="card-header">
-          <span id="wave-heading" class="card-title">Live Oscilloscope Waveforms</span>
-          <span class="mono-pill">50 Hz Sync</span>
+        <div class="section-head">
+          <span id="ui-wave-title" class="section-title">Live Dual Oscilloscope</span>
+          <span class="tag-chip cyan">50 Hz &#8594; 100 Hz</span>
         </div>
 
         <div class="wave-stack">
-          <!-- AC Input Waveform -->
-          <div class="wave-panel">
-            <div class="wave-meta">
-              <span id="ac-wave-label" class="text-cyan">AC Input Voltage (Sine Wave)</span>
-              <span id="ac-val-readout" class="text-muted">+0.00 Vp</span>
+          <!-- AC INPUT WAVEFORM -->
+          <div class="wave-box">
+            <div class="wave-head">
+              <span id="ui-ac-lbl" style="color:#0284c7;">AC Input Voltage (50 Hz Sine)</span>
+              <span id="acReadout" class="tag-chip cyan">+0.00 Vp</span>
             </div>
-            <div class="canvas-box">
-              <canvas id="acWaveCanvas" width="600" height="160"></canvas>
+            <div class="wave-canvas-wrap" id="acWrap">
+              <canvas id="acCanvas"></canvas>
             </div>
           </div>
 
-          <!-- DC Output Waveform -->
-          <div class="wave-panel">
-            <div class="wave-meta">
-              <span id="dc-wave-label" class="text-emerald">DC Output Voltage (Across RL)</span>
-              <span id="dc-mode-tag" class="dc-tag">Pulsating DC</span>
+          <!-- DC OUTPUT WAVEFORM -->
+          <div class="wave-box">
+            <div class="wave-head">
+              <span id="ui-dc-lbl" style="color:#059669;">DC Output Voltage (Across RL)</span>
+              <span id="dcModeBadge" class="tag-chip">Pulsating DC</span>
             </div>
-            <div class="canvas-box">
-              <canvas id="dcWaveCanvas" width="600" height="160"></canvas>
+            <div class="wave-canvas-wrap" id="dcWrap">
+              <canvas id="dcCanvas"></canvas>
             </div>
+          </div>
+        </div>
+
+        <!-- LIVE NUMERIC READOUT BADGES -->
+        <div class="metrics-grid">
+          <div class="metric-chip">
+            <span id="m-in-lbl" class="metric-lbl">Input Frequency</span>
+            <span class="metric-val">50 Hz AC</span>
+          </div>
+          <div class="metric-chip orange">
+            <span id="m-rip-lbl" class="metric-lbl">Ripple Frequency</span>
+            <span class="metric-val">100 Hz (2f)</span>
+          </div>
+          <div class="metric-chip emerald">
+            <span id="m-eff-lbl" class="metric-lbl">Max Efficiency</span>
+            <span class="metric-val">81.2%</span>
+          </div>
+          <div class="metric-chip">
+            <span id="m-act-lbl" class="metric-lbl">Active Diodes</span>
+            <span id="m-act-val" class="metric-val" style="color:#059669;">D1 + D2</span>
           </div>
         </div>
       </section>
 
     </main>
-
-    <!-- Controls Bar -->
-    <section class="card">
-      <div class="controls-grid">
-        <!-- Play / Pause -->
-        <button id="playPauseBtn" class="btn-primary" type="button">
-          <span id="playPauseIcon">&#10074;&#10074;</span>
-          <span id="playPauseText">Pause</span>
-        </button>
-
-        <!-- Speed Slider -->
-        <div class="control-box">
-          <div class="control-label-row">
-            <span id="speed-label">Speed</span>
-            <span id="speed-val" class="text-cyan">0.8x</span>
-          </div>
-          <input id="speedSlider" type="range" min="0.2" max="2.0" step="0.1" value="0.8" />
-        </div>
-
-        <!-- Cycle Mode Selector -->
-        <div class="mode-group" role="group" aria-label="Cycle Mode">
-          <button id="mode-auto" class="mode-btn active" type="button">Auto</button>
-          <button id="mode-pos" class="mode-btn" type="button">+ Half Lock</button>
-          <button id="mode-neg" class="mode-btn" type="button">- Half Lock</button>
-        </div>
-
-        <!-- Filter Capacitor Toggle -->
-        <div class="toggle-row">
-          <div>
-            <div id="cap-label" class="toggle-title">Filter Capacitor (C)</div>
-            <div id="cap-sub" class="toggle-sub">Smooths DC output</div>
-          </div>
-          <button id="capToggleBtn" class="switch-btn" type="button" aria-label="Toggle Filter Capacitor">
-            <span class="switch-knob"></span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Live Status & Step-by-Step Explanation -->
-    <section class="info-grid">
-
-      <!-- Status Cards -->
-      <div class="card">
-        <div class="card-header">
-          <span id="status-heading" class="card-title">Live Circuit Status</span>
-        </div>
-        <div class="status-boxes">
-          <div class="stat-card green">
-            <div id="lbl-active-diodes" class="stat-label">Active Diodes (ON)</div>
-            <div id="val-active-diodes" class="stat-val text-emerald">D1 &amp; D2</div>
-          </div>
-          <div class="stat-card red">
-            <div id="lbl-blocked-diodes" class="stat-label">Blocked Diodes (OFF)</div>
-            <div id="val-blocked-diodes" class="stat-val text-rose">D3 &amp; D4</div>
-          </div>
-          <div class="stat-card">
-            <div id="lbl-ac-polarity" class="stat-label">AC Input Polarity</div>
-            <div id="val-ac-polarity" class="stat-val text-cyan" style="font-size:0.82rem;">Node A (+), Node B (-)</div>
-          </div>
-          <div class="stat-card">
-            <div id="lbl-load-dir" class="stat-label">Load (RL) Current</div>
-            <div id="val-load-dir" class="stat-val text-emerald" style="font-size:0.82rem;">Always + to - (Down)</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Live Explanation Box -->
-      <div class="card">
-        <div class="card-header">
-          <span id="exp-heading" class="card-title">How It Works Right Now</span>
-          <span id="exp-cycle-tag" class="badge badge-pos">Positive Half-Cycle (+)</span>
-        </div>
-        <ul id="explanation-list" class="exp-list"></ul>
-        <div id="takeaway-text" class="takeaway">
-          Key Point: In both half-cycles, current through Load (RL) flows strictly top to bottom (+ to -), giving DC output!
-        </div>
-      </div>
-
-    </section>
-
   </div>
 
   <script>
     // =========================================================================
-    // 1. INITIALIZATION INSIDE DOMContentLoaded
+    // 1. PURE VANILLA JS — ZERO EXTERNAL DEPENDENCIES
     // =========================================================================
     document.addEventListener('DOMContentLoaded', function () {
-      // Application State
       const state = {
         lang: 'both',       // 'en' | 'hi' | 'both'
         isPlaying: true,
         speed: 0.8,
         cycleMode: 'auto',  // 'auto' | 'pos' | 'neg'
-        capacitorOn: false,
-        phase: 0.4,         // radians
-        particleOffset: 0,  // 0 to 1
-        lastTime: 0
+        capOn: false,
+        is3D: true,
+        phase: 0.45,
+        particleT: 0,
+        lastTime: 0,
+        // Interactive 3D CSS tilt state
+        tiltX: 7,
+        tiltY: -4,
+        dragging: false,
+        startX: 0,
+        startY: 0
       };
 
-      // Translations (English & Hindi)
+      // =======================================================================
+      // 2. BILINGUAL DICTIONARY (ENGLISH / HINDI / BOTH)
+      // =======================================================================
       const i18n = {
         en: {
-          title: "Full-Wave Bridge Rectifier",
-          subtitle: "AC to DC Conversion — Interactive ITI Electrical Lab",
-          circuitHeading: "Circuit Diagram (Diamond Bridge)",
-          waveHeading: "Live Oscilloscope Waveforms",
-          acWaveLabel: "AC Input Voltage (Sine Wave)",
-          dcWaveLabel: "DC Output Voltage (Across RL)",
-          pulsatingDC: "Pulsating DC",
-          smoothDC: "Filtered Smooth DC",
-          legendOn: "Diode ON (Forward Biased)",
-          legendOff: "Diode OFF (Reverse Biased)",
-          legendFlow: "Current Flow (+ to -)",
+          title: "3D Full-Wave Bridge Rectifier",
+          subtitle: "AC to DC Conversion — Interactive ITI Electrical Studio",
+          boardTitle: "3D Electronic Lab Board",
+          waveTitle: "Live Dual Oscilloscope",
+          acLbl: "AC Input Voltage (50 Hz Sine)",
+          dcLbl: "DC Output Voltage (Across RL)",
+          pulsating: "Pulsating DC",
+          smooth: "Smooth Filtered DC",
           play: "Play",
           pause: "Pause",
           speed: "Speed",
-          modeAuto: "Auto",
-          modePos: "+ Half Lock",
-          modeNeg: "- Half Lock",
-          capLabel: "Filter Capacitor (C)",
-          capSub: "Smooths DC output",
-          statusHeading: "Live Circuit Status",
-          activeDiodes: "Active Diodes (ON)",
-          blockedDiodes: "Blocked Diodes (OFF)",
-          acPolarity: "AC Input Polarity",
-          loadDir: "Load (RL) Current",
-          loadDirVal: "Always + to - (Downward)",
-          expHeading: "How It Works Right Now",
-          posCycle: "Positive Half-Cycle (+)",
-          negCycle: "Negative Half-Cycle (-)",
-          posPolarity: "Node A (+), Node B (-)",
-          negPolarity: "Node B (+), Node A (-)",
-          posExp: [
-            "Upper AC terminal (Node A) is Positive (+) and Lower terminal (Node B) is Negative (-).",
-            "Diodes D1 and D2 are Forward Biased (ON / Green), while D3 and D4 are Reverse Biased (OFF / Red).",
-            "Current flows: A (+) -> D1 -> C -> Load RL (top to bottom) -> D -> D2 -> B (-)."
-          ],
-          negExp: [
-            "Lower AC terminal (Node B) is Positive (+) and Upper terminal (Node A) is Negative (-).",
-            "800 rounded-xl px-3.5 py-2.5">
-          <div>
-            <div id="cap-label" class="text-xs font-bold text-slate-200">Filter Capacitor (C)</div>
-            <div id="cap-sub" class="text-[11px] text-slate-400">Smooths DC output</div>
-          </div>
-          <button id="capToggleBtn" onclick="toggleCapacitor()" class="relative inline-flex h-7 w-12 items-center rounded-full bg-slate-700 transition-colors focus:outline-none">
-            <span id="capToggleKnob" class="inline-block h-5 w-5 transform rounded-full bg-white transition-transform translate-x-1 shadow"></span>
-          </button>
-        </div>
+          view3D: "3D View",
+          viewFlat: "Flat View",
+          capOff: "Filter Cap: OFF",
+          capOn: "Filter Cap: ON",
+          dragHint: "Drag to tilt 3D",
+          posBadge: "Positive Half-Cycle (+)",
+          negBadge: "Negative Half-Cycle (-)",
+          mIn: "Input Frequency",
+          mRip: "Ripple Frequency",
+          mEff: "Max Efficiency",
+          mAct: "Active Diodes",
+          loadDir: "Load (RL): Always + to - ↓",
+          posDesc: "Upper AC Terminal A is (+). D1 & D2 are ON (Forward Biased). Current flows A → D1 → Load (Top to Bottom) → D2 → B.",
+          negDesc: "Lower AC Terminal B is (+). D3 & D4 are ON (Forward Biased). Current flows B → D3 → Load (Top to Bottom) → D4 → A.",
+          capActiveNote: " Filter Capacitor (C) is ON: Bulb glows steady gold!"
+        },
+        hi: {
+          title: "3D फुल-वेव ब्रिज रेक्टिफायर",
+          subtitle: "AC से DC रूपांतरण — इंटरैक्टिव ITI इलेक्ट्रिकल स्टूडियो",
+          boardTitle: "3D इलेक्ट्रॉनिक लैब बोर्ड",
+          waveTitle: "लाइव डुअल ऑसिलोस्कोप",
+          acLbl: "AC इनपुट वोल्टेज (50 Hz साइन)",
+          dcLbl: "DC आउटपुट वोल्टेज (लोड RL पर)",
+          pulsating: "पल्सेटिंग DC",
+          smooth: "स्मूथ फिल्टर्ड DC",
+          play: "चलाएं",
+          pause: "रोकें",
+          speed: "गति (Speed)",
+          view3D: "3D व्यू",
+          viewFlat: "फ्लैट व्यू",
+          capOff: "फिल्टर कैपेसिटर: OFF",
+          capOn: "फिल्टर कैपेसिटर: ON",
+          dragHint: "3D घुमाने के लिए ड्रैग करें",
+          posBadge: "पॉजिटिव हाफ-साइकिल (+)",
+          negBadge: "नेगेटिव हाफ-साइकिल (-)",
+          mIn: "इनपुट फ्रीक्वेंसी",
+          mRip: "रिपल फ्रीक्वेंसी",
+          mEff: "अधिकतम दक्षता",
+          mAct: "चालू डायोड (ON)",
+          loadDir: "लोड (RL): हमेशा + से - ↓",
+          posDesc: "ऊपरी AC सिरा A (+) है। D1 और D2 चालू (ON) हैं। करंट A → D1 → लोड (ऊपर से नीचे) → D2 → B बहता है।",
+          negDesc: "निचला AC सिरा B (+) है। D3 और D4 चालू (ON) हैं। करंट B → D3 → लोड (ऊपर से नीचे) → D4 → A बहता है।",
+          capActiveNote: " फिल्टर कैपेसिटर (C) ON है: बल्ब बिना झिलमिलाए स्थिर चमक रहा है!"
+        }
+      };
 
-      </div>
-    </section>
-
-    <!-- Live Status Pills & Explanation Panel -->
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-
-      <!-- Diode & Circuit Status Table -->
-      <div class="lg:col-span-5 bg-slate-900/90 border border-slate-800 rounded-2xl p-4 shadow-xl space-y-3">
-        <h2 id="status-heading" class="text-sm font-bold text-slate-200 uppercase tracking-wider">
-          Live Circuit Status
-        </h2>
-        <div class="grid grid-cols-2 gap-2.5">
-          <!-- Active Diodes -->
-          <div class="bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-3">
-            <div id="lbl-active-diodes" class="text-[11px] font-semibold text-emerald-300/80 uppercase">Active Diodes (ON)</div>
-            <div id="val-active-diodes" class="text-lg font-extrabold text-emerald-400 mt-0.5">D1 & D2</div>
-          </div>
-          <!-- Blocked Diodes -->
-          <div class="bg-rose-500/10 border border-rose-500/30 rounded-xl p-3">
-            <div id="lbl-blocked-diodes" class="text-[11px] font-semibold text-rose-300/80 uppercase">Blocked Diodes (OFF)</div>
-            <div id="val-blocked-diodes" class="text-lg font-extrabold text-rose-400 mt-0.5">D3 & D4</div>
-          </div>
-          <!-- AC Polarity -->
-          <div class="bg-slate-950 border border-slate-800 rounded-xl p-3">
-            <div id="lbl-ac-polarity" class="text-[11px] font-semibold text-slate-400 uppercase">AC Input Polarity</div>
-            <div id="val-ac-polarity" class="text-sm font-bold text-sky-400 mt-0.5">Node A (+), Node B (-)</div>
-          </div>
-          <!-- Load Direction -->
-          <div class="bg-slate-950 border border-slate-800 rounded-xl p-3">
-            <div id="lbl-load-dir" class="text-[11px] font-semibold text-slate-400 uppercase">Load (R_L) Current</div>
-            <div id="val-load-dir" class="text-sm font-bold text-emerald-400 mt-0.5">Always + to - (Down)</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Live Step-by-Step Explanation -->
-      <div class="lg:col-span-7 bg-slate-900/90 border border-slate-800 rounded-2xl p-4 shadow-xl flex flex-col justify-between">
-        <div>
-          <div class="flex items-center justify-between mb-2">
-            <h2 id="exp-heading" class="text-sm font-bold text-slate-200 uppercase tracking-wider">
-              How It Works Right Now
-            </h2>
-            <span id="exp-cycle-tag" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30">
-              Positive Half-Cycle
-            </span>
-          </div>
-          <ul id="explanation-list" class="space-y-2 text-sm text-slate-300 leading-relaxed">
-            <!-- Dynamically populated -->
-          </ul>
-        </div>
-        <div id="key-takeaway" class="mt-3 pt-2.5 border-t border-slate-800 text-xs font-medium text-emerald-300 flex items-center gap-2">
-          <svg class="w-4 h-4 shrink-0 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
-          <span id="takeaway-text">Result: Current through Load (R_L) always flows in ONE direction (+ to -), giving DC output!</span>
-        </div>
-      </div>
-
-    </section>
-
-  </div>
-
-  <script>
-    // =========================================================================
-    // 1. APPLICATION STATE & TRANSLATIONS (ENGLISH / HINDI / BOTH)
-    // =========================================================================
-    const state = {
-      lang: 'both',          // 'en' | 'hi' | 'both'
-      isPlaying: true,
-      speed: 0.8,            // 0.2x to 2.0x
-      cycleMode: 'auto',     // 'auto' | 'pos' | 'neg'
-      capacitorOn: false,
-      phase: 0.35,           // radians, 0 to 2*PI
-      particleOffset: 0,     // 0 to 1 for smooth current dots
-      lastTime: 0
-    };
-
-    const i18n = {
-      en: {
-        title: "Full-Wave Bridge Rectifier",
-        subtitle: "AC to DC Conversion — Interactive ITI Electrical Lab",
-        circuitHeading: "Circuit Diagram (Diamond Bridge)",
-        waveHeading: "Live Oscilloscope Waveforms",
-        acWaveLabel: "AC Input Voltage (Sine Wave)",
-        dcWaveLabel: "DC Output Voltage (Across R_L)",
-        pulsatingDC: "Pulsating DC",
-        smoothDC: "Filtered Smooth DC",
-        legendOn: "Diode ON (Forward Biased)",
-        legendOff: "Diode OFF (Reverse Biased)",
-        legendFlow: "Conventional Current (+ to -)",
-        play: "Play",
-        pause: "Pause",
-        speed: "Speed",
-        cycleMode: "Cycle Mode",
-        modeAuto: "Auto",
-        modePos: "+ Half",
-        modeNeg: "- Half",
-        capLabel: "Filter Capacitor (C)",
-        capSub: "Smooths DC output",
-        statusHeading: "Live Circuit Status",
-        activeDiodes: "Active Diodes (ON)",
-        blockedDiodes: "Blocked Diodes (OFF)",
-        acPolarity: "AC Input Polarity",
-        loadDir: "Load (R_L) Current",
-        loadDirVal: "Always + to - (Downward)",
-        expHeading: "How It Works Right Now",
-        posCycle: "Positive Half-Cycle (+)",
-        negCycle: "Negative Half-Cycle (-)",
-        posPolarity: "Node A (+), Node B (-)",
-        negPolarity: "Node B (+), Node A (-)",
-        posExp: [
-          "AC Upper terminal (Node A) becomes Positive (+) and Lower terminal (Node B) becomes Negative (-).",
-          "Diodes D1 and D2 are Forward Biased (ON), while D3 and D4 are Reverse Biased (OFF).",
-          "Current path: A (+) → D1 → C → Load R_L (+ to -) → D → D2 → B (-)."
-        ],
-        negExp: [
-          "AC Lower terminal (Node B) becomes Positive (+) and Upper terminal (Node A) becomes Negative (-).",
-          "Diodes D3 and D4 are Forward Biased (ON), while D1 and D2 are Reverse Biased (OFF).",
-          "Current path: B (+) → D3 → C → Load R_L (+ to -) → D → D4 → A (-)."
-        ],
-        takeaway: "Key Point: In both half-cycles, current through Load (R_L) flows strictly downward (+ to -), producing DC!"
-      },
-      hi: {
-        title: "फुल-वेव ब्रिज रेक्टिफायर (Bridge Rectifier)",
-        subtitle: "AC से DC रूपांतरण — इंटरैक्टिव ITI इलेक्ट्रिकल लैब",
-        circuitHeading: "सर्किट डायग्राम (डायमंड ब्रिज)",
-        waveHeading: "लाइव ऑसिलोस्कोप वेवफॉर्म",
-        acWaveLabel: "AC इनपुट वोल्टेज (साइन वेव)",
-        dcWaveLabel: "DC आउटपुट वोल्टेज (लोड R_L पर)",
-        pulsatingDC: "पल्सेटिंग DC",
-        smoothDC: "फिल्टर्ड स्मूथ DC",
-        legendOn: "डायोड ON (फॉरवर्ड बायस)",
-        legendOff: "डायोड OFF (रिवर्स बायस)",
-        legendFlow: "करंट का प्रवाह (+ से -)",
-        play: "चलाएं",
-        pause: "रोकें",
-        speed: "गति (Speed)",
-        cycleMode: "साइकिल मोड",
-        modeAuto: "ऑटो",
-        modePos: "+ हाफ",
-        modeNeg: "- हाफ",
-        capLabel: "फिल्टर कैपेसिटर (C)",
-        capSub: "DC को स्मूथ करता है",
-        statusHeading: "लाइव सर्किट स्थिति",
-        activeDiodes: "चालू डायोड (ON)",
-        blockedDiodes: "बंद डायोड (OFF)",
-        acPolarity: "AC इनपुट पोलैरिटी",
-        loadDir: "लोड (R_L) में करंट",
-        loadDirVal: "हमेशा + से - (नीचे की ओर)",
-        expHeading: "अभी सर्किट कैसे काम कर रहा है",
-        posCycle: "पॉजिटिव हाफ-साइकिल (+)",
-        negCycle: "नेगेटिव हाफ-साइकिल (-)",
-        posPolarity: "नोड A (+), नोड B (-)",
-        negPolarity: "नोड B (+), नोड A (-)",
-        posExp: [
-          "AC का ऊपरी सिरा (नोड A) पॉजिटिव (+) और निचला सिरा (नोड B) नेगेटिव (-) हो जाता है।",
-          "डायोड D1 और D2 फॉरवर्ड बायस (ON) होते हैं, जबकि D3 और D4 रिवर्स बायस (OFF) रहते हैं।",
-          "करंट का रास्ता: A (+) → D1 → C → लोड R_L (+ से -) → D → D2 → B (-)।"
-        ],
-        negExp: [
-          "AC का निचला सिरा (नोड B) पॉजिटिव (+) और ऊपरी सिरा (नोड A) नेगेटिव (-) हो जाता है।",
-          "डायोड D3 और D4 फॉरवर्ड बायस (ON) होते हैं, जबकि D1 और D2 रिवर्स बायस (OFF) रहते हैं।",
-          "करंट का रास्ता: B (+) → D3 → C → लोड R_L (+ से -) → D → D4 → A (-)।"
-        ],
-        takeaway: "मुख्य बात: दोनों हाफ-साइकिल में लोड (R_L) से करंट हमेशा एक ही दिशा (+ से -) में बहता है, जिससे DC मिलता है!"
+      function tr(key) {
+        if (state.lang === 'en') return i18n.en[key];
+        if (state.lang === 'hi') return i18n.hi[key];
+        return i18n.en[key] + ' (' + i18n.hi[key] + ')';
       }
-    };
 
-    // Helper to get text in EN, HI, or BOTH
-    function t(key) {
-      if (state.lang === 'en') return i18n.en[key];
-      if (state.lang === 'hi') return i18n.hi[key];
-      return `${i18n.en[key]} (${i18n.hi[key]})`;
-    }
+      // =======================================================================
+      // 3. RELIABLE MOBILE CANVAS SIZING (DPR + SAFE FALLBACK + RESIZE OBSERVER)
+      // =======================================================================
+      const stage3D = document.getElementById('stage3D');
+      const circuitCanvas = document.getElementById('circuitCanvas');
+      const cCtx = circuitCanvas.getContext('2d');
 
-    // =========================================================================
-    // 2. CIRCUIT GEOMETRY (LOGICAL 800 x 450 COORDINATE SYSTEM)
-    // =========================================================================
-    const LOGICAL_W = 800;
-    const LOGICAL_H = 450;
+      const acWrap = document.getElementById('acWrap');
+      const acCanvas = document.getElementById('acCanvas');
+      const acCtx = acCanvas.getContext('2d');
 
-    // Exact Nodes of the Diamond Bridge
-    const NODES = {
-      AC_CENTER: { x: 85,  y: 225 },
-      AC_TOP:    { x: 85,  y: 193 },
-      AC_BOT:    { x: 85,  y: 257 },
-      A:         { x: 350, y: 110 }, // Top of Diamond
-      B:         { x: 350, y: 340 }, // Bottom of Diamond
-      C:         { x: 465, y: 225 }, // Right of Diamond (+ DC)
-      D:         { x: 235, y: 225 }, // Left of Diamond (- DC)
-      CAP_X:     580,                // Filter Capacitor X
-      RL_X:      695,                // Load Resistor X
-      RL_TOP:    255,
-      RL_BOT:    355,
-      RAIL_TOP:  225,
-      RAIL_BOT:  400,
-      RETURN_X:  170                 // Vertical return wire from bottom of R_L to Node D
-    
+      const dcWrap = document.getElementById('dcWrap');
+      const dcCanvas = document.getElementById('dcCanvas');
+      const dcCtx = dcCanvas.getContext('2d');
+
+      // Logical virtual coordinate system for 3D board: 700 x 460
+      const BOARD_W = 700;
+      const BOARD_H = 460;
+
+      function resizeCanvasToBox(canvas, box, fallbackW, fallbackH) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = Math.max(box.clientWidth || 0, fallbackW);
+        const h = Math.max(box.clientHeight || 0, fallbackH);
+        const targetW = Math.round(w * dpr);
+        const targetH = Math.round(h * dpr);
+        if (canvas.width !== targetW || canvas.height !== targetH) {
+          canvas.width = targetW;
+          canvas.height = targetH;
+        }
+        return { w, h, dpr };
+      }
+
+      function syncAllCanvases() {
+        resizeCanvasToBox(circuitCanvas, stage3D, 320, 220);
+        resizeCanvasToBox(acCanvas, acWrap, 300, 100);
+        resizeCanvasToBox(dcCanvas, dcWrap, 300, 100);
+      }
+
+      if (typeof ResizeObserver !== 'undefined') {
+        const ro = new ResizeObserver(syncAllCanvases);
+        ro.observe(stage3D);
+        ro.observe(acWrap);
+        ro.observe(dcWrap);
+      }
+      window.addEventListener('resize', syncAllCanvases);
+      syncAllCanvases();
+
+      // =======================================================================
+      // 4. INTERACTIVE 3D TILT (MOUSE + TOUCH DRAG WITH SMOOTH SPRING RETURN)
+      // =======================================================================
+      function applyTiltTransform() {
+        if (!state.is3D) {
+          stage3D.style.transform = 'rotateX(0deg) rotateY(0deg)';
+        } else {
+          stage3D.style.transform = 'rotateX(' + state.tiltX.toFixed(1) + 'deg) rotateY(' + state.tiltY.toFixed(1) + 'deg)';
+        }
+      }
+
+      function onDragStart(clientX, clientY) {
+        if (!state.is3D) return;
+        state.dragging = true;
+        state.startX = clientX;
+        state.startY = clientY;
+        stage3D.style.transition = 'none';
+      }
+
+      function onDragMove(clientX, clientY) {
+        if (!state.dragging || !state.is3D) return;
+        const dx = clientX - state.startX;
+        const dy = clientY - state.startY;
+        state.tiltY = Math.max(-16, Math.min(16, -4 + dx * 0.12));
+        state.tiltX = Math.max(-14, Math.min(18, 7 - dy * 0.12));
+        applyTiltTransform();
+      }
+
+      function onDragEnd() {
+        if (!state.dragging) return;
+        state.dragging = false;
+        stage3D.style.transition = 'transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)';
+        state.tiltX = 7;
+        state.tiltY = -4;
+        applyTiltTransform();
+      }
+
+      stage3D.addEventListener('mousedown', function (e) { onDragStart(e.clientX, e.clientY); });
+      window.addEventListener('mousemove', function (e) { onDragMove(e.clientX, e.clientY); });
+      window.addEventListener('mouseup', onDragEnd);
+
+      stage3D.addEventListener('touchstart', function (e) {
+        if (e.touches.length === 1) onDragStart(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      window.addEventListener('touchmove', function (e) {
+        if (state.dragging && e.touches.length === 1) onDragMove(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      window.addEventListener('touchend', onDragEnd);
+
+      // =======================================================================
+      // 5. CONTROLS & UI UPDATES
+      // =======================================================================
+      function isPosHalf() {
+        if (state.cycleMode === 'pos') return true;
+        if (state.cycleMode === 'neg') return false;
+        return Math.sin(state.phase) >= 0;
+      }
+
+      function updateStaticText() {
+        document.getElementById('ui-title').textContent = tr('title');
+        document.getElementById('ui-subtitle').textContent = tr('subtitle');
+        document.getElementById('ui-board-title').textContent = tr('boardTitle');
+        document.getElementById('ui-wave-title').textContent = tr('waveTitle');
+        document.getElementById('ui-ac-lbl').textContent = tr('acLbl');
+        document.getElementById('ui-dc-lbl').textContent = tr('dcLbl');
+        document.getElementById('dcModeBadge').textContent = state.capOn ? tr('smooth') : tr('pulsating');
+        document.getElementById('playText').textContent = state.isPlaying ? tr('pause') : tr('play');
+        document.getElementById('ui-speed-lbl').textContent = tr('speed');
+        document.getElementById('viewText').textContent = state.is3D ? tr('view3D') : tr('viewFlat');
+        document.getElementById('capText').textContent = state.capOn ? tr('capOn') : tr('capOff');
+        document.getElementById('ui-drag-hint').textContent = tr('dragHint');
+        document.getElementById('ui-drag-hint').style.display = state.is3D ? 'block' : 'none';
+        document.getElementById('m-in-lbl').textContent = tr('mIn');
+        document.getElementById('m-rip-lbl').textContent = tr('mRip');
+        document.getElementById('m-eff-lbl').textContent = tr('mEff');
+        document.getElementById('m-act-lbl').textContent = tr('mAct');
+        document.getElementById('bannerLoad').textContent = tr('loadDir');
+      }
+
+      let lastRenderedHalf = null;
+      let lastRenderedCap = null;
+      function updateLiveBanner(pos, force) {
+        if (!force && lastRenderedHalf === pos && lastRenderedCap === state.capOn) return;
+        lastRenderedHalf = pos;
+        lastRenderedCap = state.capOn;
+
+        const badge = document.getElementById('cycleBadge');
+        const badgeText = document.getElementById('cycleBadgeText');
+        const banner = document.getElementById('liveBanner');
+        const activeTxt = document.getElementById('bannerActive');
+        const actMetric = document.getElementById('m-act-val');
+
+        if (pos) {
+          badge.className = 'cycle-pill pos';
+          badgeText.textContent = tr('posBadge');
+          banner.classList.remove('neg-mode');
+          activeTxt.textContent = 'ON: D1 & D2  |  OFF: D3 & D4';
+          actMetric.textContent = 'D1 + D2';
+        } else {
+          badge.className = 'cycle-pill neg';
+          badgeText.textContent = tr('negBadge');
+          banner.classList.add('neg-mode');
+          activeTxt.textContent = 'ON: D3 & D4  |  OFF: D1 & D2';
+          actMetric.textContent = 'D3 + D4';
+        }
+
+        const descEl = document.getElementById('bannerDesc');
+        const descHiEl = document.getElementById('bannerDescHi');
+        const enNote = state.capOn ? i18n.en.capActiveNote : '';
+        const hiNote = state.capOn ? i18n.hi.capActiveNote : '';
+
+        if (state.lang === 'en') {
+          descEl.textContent = (pos ? i18n.en.posDesc : i18n.en.negDesc) + enNote;
+          descHiEl.textContent = '';
+        } else if (state.lang === 'hi') {
+          descEl.textContent = (pos ? i18n.hi.posDesc : i18n.hi.negDesc) + hiNote;
+          descHiEl.textContent = '';
+        } else {
+          descEl.textContent = (pos ? i18n.en.posDesc : i18n.en.negDesc) + enNote;
+          descHiEl.textContent = (pos ? i18n.hi.posDesc : i18n.hi.negDesc) + hiNote;
+        }
+      }
+
+      // Event Bindings
+      ['en', 'hi', 'both'].forEach(function (code) {
+        document.getElementById('lang-' + code).addEventListener('click', function () {
+          state.lang = code;
+          ['en', 'hi', 'both'].forEach(function (c) {
+            document.getElementById('lang-' + c).classList.toggle('active', c === code);
+          });
+          updateStaticText();
+          updateLiveBanner(isPosHalf(), true);
+        });
+      });
+
+      document.getElementById('playPauseBtn').addEventListener('click', function () {
+        state.isPlaying = !state.isPlaying;
+        document.getElementById('playIcon').innerHTML = state.isPlaying ? '&#10074;&#10074;' : '&#9654;';
+        updateStaticText();
+      });
+
+      document.getElementById('speedSlider').addEventListener('input', function (e) {
+        state.speed = parseFloat(e.target.value);
+        document.getElementById('speedVal').textContent = state.speed.toFixed(1) + 'x';
+      });
+
+      ['auto', 'pos', 'neg'].forEach(function (m) {
+        document.getElementById('mode-' + m).addEventListener('click', function () {
+          state.cycleMode = m;
+          ['auto', 'pos', 'neg'].forEach(function (x) {
+            document.getElementById('mode-' + x).classList.toggle('active', x === m);
+          });
+          if (m === 'pos' && Math.sin(state.phase) <= 0) state.phase = Math.PI * 0.5;
+          if (m === 'neg' && Math.sin(state.phase) >= 0) state.phase = Math.PI * 1.5;
+          updateLiveBanner(isPosHalf(), true);
+        });
+      });
+
+      document.getElementById('capToggleBtn').addEventListener('click', function () {
+        state.capOn = !state.capOn;
+        this.classList.toggle('on', state.capOn);
+        updateStaticText();
+        updateLiveBanner(isPosHalf(), true);
+      });
+
+      document.getElementById('viewToggleBtn').addEventListener('click', function () {
+        state.is3D = !state.is3D;
+        this.classList.toggle('active-3d', state.is3D);
+        applyTiltTransform();
+        updateStaticText();
+      });
+
+      // =======================================================================
+      // 6. REAL-TIME DC VOLTAGE MODEL (PULSATING vs EXPONENTIAL RC FILTERED)
+      // =======================================================================
+      function getDCLevel(theta) {
+        const raw = Math.abs(Math.sin(theta));
+        if (!state.capOn) return raw;
+        const mod = ((theta % Math.PI) + Math.PI) % Math.PI;
+        const peak = Math.PI * 0.5;
+        let dt = mod - peak;
+        if (dt < 0) dt += Math.PI;
+        // Realistic RC discharge curve with gentle ~11% ripple
+        const discharge = Math.exp(-dt * 0.085);
+        return Math.max(raw, discharge);
+      }
+
+      // =======================================================================
+      // 7. 3D CIRCUIT BOARD RENDERER (CUSTOM 3D SHADING & DEPTH ON CANVAS 2D)
+      // =======================================================================
+      const PT = {
+        AC_C:   { x: 88,  y: 230 },
+        AC_TOP: { x: 88,  y: 192 },
+        AC_BOT: { x: 88,  y: 268 },
+        N_TOP:  { x: 295, y: 112 },
+        N_BOT:  { x: 295, y: 348 },
+        N_RGT:  { x: 413, y: 230 },
+        N_LFT:  { x: 177, y: 230 },
+        CAP_X:  492,
+        RL_X:   585,
+        BULB_X: 642,
+        RAIL_T: 230,
+        RAIL_B: 398,
+        RET_X:  136
+      };
+
+      function drawRoundedRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        ctx.lineTo(x + r, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.closePath();
+      }
+
+      // Raised 3D Copper Track with cast shadow + specular highlight
+      function draw3DTrack(ctx, pts, color, width) {
+        ctx.save();
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        // Cast shadow on board
+        ctx.strokeStyle = 'rgba(15, 23, 42, 0.14)';
+        ctx.lineWidth = width + 2;
+        ctx.beginPath();
+        ctx.moveTo(pts[0].x + 2, pts[0].y + 4);
+        for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x + 2, pts[i].y + 4);
+        ctx.stroke();
+
+        // Main copper/colored track
+        ctx.strokeStyle = color;
+        ctx.lineWidth = width;
+        ctx.beginPath();
+        ctx.moveTo(pts[0].x, pts[0].y);
+        for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+        ctx.stroke();
+
+        // Glossy top highlight
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
+        ctx.lineWidth = Math.max(1.2, width * 0.28);
+        ctx.beginPath();
+        ctx.moveTo(pts[0].x - 0.5, pts[0].y - 1);
+        for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x - 0.5, pts[i].y - 1);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // 3D Elevated Electronic Lab Board / PCB Platform
+      function draw3DBoardPlatform(ctx) {
+        const bx = 22, by = 22, bw = BOARD_W - 44, bh = BOARD_H - 44;
+
+        // Board drop shadow
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.14)';
+        drawRoundedRect(ctx, bx + 4, by + 16, bw, bh, 22);
+        ctx.fill();
+
+        // 3D Beveled thickness edge (bottom lip)
+        const edgeGrad = ctx.createLinearGradient(0, by + bh - 12, 0, by + bh + 10);
+        edgeGrad.addColorStop(0, '#94a3b8');
+        edgeGrad.addColorStop(1, '#64748b');
+        ctx.fillStyle = edgeGrad;
+        drawRoundedRect(ctx, bx, by + 8, bw, bh, 22);
+        ctx.fill();
+
+        // Top glossy daylight PCB surface
+        const surfGrad = ctx.createLinearGradient(bx, by, bx + bw, by + bh);
+        surfGrad.addColorStop(0, '#ffffff');
+        surfGrad.addColorStop(0.55, '#f0f9ff');
+        surfGrad.addColorStop(1, '#fff7ed');
+        ctx.fillStyle = surfGrad;
+        drawRoundedRect(ctx, bx, by, bw, bh, 22);
+        ctx.fill();
+
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Subtle engineering grid dots
+        ctx.fillStyle = 'rgba(148, 163, 184, 0.35)';
+        for (let gx = bx + 26; gx < bx + bw - 18; gx += 24) {
+          for (let gy = by + 26; gy < by + bh - 18; gy += 24) {
+            ctx.beginPath();
+            ctx.arc(gx, gy, 1.2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        // 4 Metallic corner mounting screws
+        const screws = [
+          { x: bx + 18, y: by + 18 },
+          { x: bx + bw - 18, y: by + 18 },
+          { x: bx + 18, y: by + bh - 18 },
+          { x: bx + bw - 18, y: by + bh - 18 }
+        ];
+        screws.forEach(function (s) {
+          ctx.fillStyle = '#cbd5e1';
+          ctx.beginPath(); ctx.arc(s.x, s.y, 6, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#64748b';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(s.x - 3, s.y - 3); ctx.lineTo(s.x + 3, s.y + 3); ctx.stroke();
+        });
+      }
+
+      // 1. 3D AC Power Source Unit
+      function draw3DACSource(ctx, pos) {
+        const cx = PT.AC_C.x, cy = PT.AC_C.y, r = 36;
+        ctx.save();
+
+        // Cast shadow
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.16)';
+        ctx.beginPath(); ctx.arc(cx + 3, cy + 7, r + 2, 0, Math.PI * 2); ctx.fill();
+
+        // Metallic outer housing
+        const ringGrad = ctx.createLinearGradient(cx - r, cy - r, cx + r, cy + r);
+        ringGrad.addColorStop(0, '#f8fafc');
+        ringGrad.addColorStop(0.5, '#cbd5e1');
+        ringGrad.addColorStop(1, '#64748b');
+        ctx.fillStyle = ringGrad;
+        ctx.beginPath(); ctx.arc(cx, cy, r + 3, 0, Math.PI * 2); ctx.fill();
+
+        // Glowing pulsing core
+        const coreGrad = ctx.createRadialGradient(cx - 8, cy - 8, 4, cx, cy, r);
+        if (pos) {
+          coreGrad.addColorStop(0, '#38bdf8');
+          coreGrad.addColorStop(1, '#0369a1');
+        } else {
+          coreGrad.addColorStop(0, '#fb923c');
+          coreGrad.addColorStop(1, '#c2410c');
+        }
+        ctx.fillStyle = coreGrad;
+        ctx.beginPath(); ctx.arc(cx, cy, r - 3, 0, Math.PI * 2); ctx.fill();
+
+        // Sine wave inside core
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 3.2;
+        ctx.beginPath();
+        for (let dx = -16; dx <= 16; dx++) {
+          const px = cx + dx;
+          const py = cy - Math.sin((dx / 16) * Math.PI) * 10;
+          if (dx === -16) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+
+        // Glossy glass reflection arc
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.25)';
+        ctx.beginPath();
+        ctx.ellipse(cx - 8, cy - 14, 14, 7, -0.4, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Label
+        ctx.fillStyle = '#0f172a';
+        ctx.font = '800 12px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('AC 50 Hz', cx, cy + r + 20);
+
+        // Dynamic 3D Polarity Pills on Upper Terminal A & Lower Terminal B
+        drawPolarityPill(ctx, cx - 22, cy - r - 12, pos ? '+' : '-', pos ? '#0284c7' : '#94a3b8');
+        drawPolarityPill(ctx, cx - 22, cy + r + 12, !pos ? '+' : '-', !pos ? '#ff6b00' : '#94a3b8');
+        ctx.restore();
+      }
+
+      function drawPolarityPill(ctx, x, y, symbol, bg) {
+        ctx.save();
+        ctx.fillStyle = 'rgba(15,23,42,0.14)';
+        ctx.beginPath(); ctx.arc(x + 1, y + 3, 11, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = bg;
+        ctx.beginPath(); ctx.arc(x, y, 11, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '900 15px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(symbol, x, y + 0.5);
+        ctx.restore();
+      }
+
+      // 2. Realistic 3D Cylindrical Diode on Metal Pins
+      function draw3DDiode(ctx, p1, p2, label, isOn, lblOffX, lblOffY) {
+        const mx = (p1.x + p2.x) / 2;
+        const my = (p1.y + p2.y) / 2;
+        const angle = Math.atan2(p2.y - p1.y, p2.x - p1.x);
+        const pulse = 0.5 + 0.5 * Math.sin(state.phase * 4);
+
+        ctx.save();
+        ctx.translate(mx, my);
+        ctx.rotate(angle);
+
+        const bodyLen = 40;
+        const bodyH = 22;
+
+        // Cast shadow on board
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.18)';
+        drawRoundedRect(ctx, -bodyLen / 2 + 2, -bodyH / 2 + 5, bodyLen, bodyH, 6);
+        ctx.fill();
+
+        // Glowing Halo when ON
+        if (isOn) {
+          ctx.save();
+          ctx.shadowColor = '#10b981';
+          ctx.shadowBlur = 14 + pulse * 8;
+          ctx.strokeStyle = 'rgba(16, 185, 129, ' + (0.65 + pulse * 0.35) + ')';
+          ctx.lineWidth = 3.5;
+          drawRoundedRect(ctx, -bodyLen / 2 - 3, -bodyH / 2 - 3, bodyLen + 6, bodyH + 6, 8);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // 3D Cylindrical dark glossy body
+        const cylGrad = ctx.createLinearGradient(0, -bodyH / 2, 0, bodyH / 2);
+        if (isOn) {
+          cylGrad.addColorStop(0, '#334155');
+          cylGrad.addColorStop(0.3, '#1e293b');
+          cylGrad.addColorStop(0.75, '#0f172a');
+          cylGrad.addColorStop(1, '#334155');
+        } else {
+          cylGrad.addColorStop(0, '#94a3b8');
+          cylGrad.addColorStop(0.35, '#64748b');
+          cylGrad.addColorStop(1, '#475569');
+        }
+        ctx.fillStyle = cylGrad;
+        drawRoundedRect(ctx, -bodyLen / 2, -bodyH / 2, bodyLen, bodyH, 5);
+        ctx.fill();
+
+        // Metallic Silver Cathode Band (on the p2 / arrow-tip side)
+        const bandGrad = ctx.createLinearGradient(0, -bodyH / 2, 0, bodyH / 2);
+        bandGrad.addColorStop(0, '#ffffff');
+        bandGrad.addColorStop(0.5, '#cbd5e1');
+        bandGrad.addColorStop(1, '#64748b');
+        ctx.fillStyle = bandGrad;
+        ctx.fillRect(bodyLen / 2 - 10, -bodyH / 2, 6, bodyH);
+
+        // Crisp 3D Arrow Indicator on Diode Body (Anode -> Cathode)
+        ctx.fillStyle = isOn ? '#34d399' : '#fda4af';
+        ctx.beginPath();
+        ctx.moveTo(-11, -5.5);
+        ctx.lineTo(-11, 5.5);
+        ctx.lineTo(3, 0);
+        ctx.closePath();
+        ctx.fill();
+
+        // Specular highlight strip along cylinder top
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.28)';
+        ctx.fillRect(-bodyLen / 2 + 3, -bodyH / 2 + 2.5, bodyLen - 6, 3.5);
+        ctx.restore();
+
+        // Diode Label + ON/OFF Pill Badge
+        ctx.save();
+        const lx = mx + lblOffX;
+        const ly = my + lblOffY;
+        ctx.font = '900 13px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#0f172a';
+        ctx.fillText(label, lx, ly);
+
+        // Status pill
+        const pillW = 36, pillH = 16;
+        ctx.fillStyle = isOn ? '#10b981' : '#f43f5e';
+        drawRoundedRect(ctx, lx - pillW / 2, ly + 4, pillW, pillH, 8);
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '800 9.5px system-ui, sans-serif';
+        ctx.fillText(isOn ? 'ON' : 'OFF ✕', lx, ly + 15.5);
+        ctx.restore();
+      }
+
+      // 3. 3D Electrolytic Capacitor (Translucent when OFF, Active with Charge Meter when ON)
+      function draw3DCapacitor(ctx, dcLevel) {
+        const cx = PT.CAP_X;
+        const yTop = PT.RAIL_T;
+        const yBot = PT.RAIL_B;
+        const cy = (yTop + yBot) / 2;
+
+        ctx.save();
+        if (!state.capOn) {
+          ctx.globalAlpha = 0.28;
+        }
+
+        // Connection leads to top and bottom DC rails
+        draw3DTrack(ctx, [{ x: cx, y: yTop }, { x: cx, y: cy - 34 }], state.capOn ? '#0284c7' : '#94a3b8', 4);
+        draw3DTrack(ctx, [{ x: cx, y: cy + 34 }, { x: cx, y: yBot }], state.capOn ? '#0284c7' : '#94a3b8', 4);
+
+        const cw = 36, ch = 66;
+        // Shadow
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.16)';
+        drawRoundedRect(ctx, cx - cw / 2 + 4, cy - ch / 2 + 6, cw, ch, 8);
+        ctx.fill();
+
+        // Metallic Blue/Cyan 3D Cylinder Body
+        const capGrad = ctx.createLinearGradient(cx - cw / 2, 0, cx + cw / 2, 0);
+        capGrad.addColorStop(0, '#0369a1');
+        capGrad.addColorStop(0.35, '#38bdf8');
+        capGrad.addColorStop(0.7, '#0284c7');
+        capGrad.addColorStop(1, '#0c4a6e');
+        ctx.fillStyle = capGrad;
+        drawRoundedRect(ctx, cx - cw / 2, cy - ch / 2, cw, ch, 8);
+        ctx.fill();
+
+        // Top Aluminium Cap
+        const topGrad = ctx.createLinearGradient(cx - cw / 2, 0, cx + cw / 2, 0);
+        topGrad.addColorStop(0, '#cbd5e1');
+        topGrad.addColorStop(0.5, '#ffffff');
+        topGrad.addColorStop(1, '#94a3b8');
+        ctx.fillStyle = topGrad;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy - ch / 2 + 4, cw / 2, 7, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#64748b';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        // Animated Glowing Energy Charge Meter inside Capacitor when ON
+        if (state.capOn) {
+          const meterH = 38;
+          const fillH = Math.max(8, meterH * dcLevel);
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.45)';
+          drawRoundedRect(ctx, cx - 7, cy - 16, 14, meterH, 4);
+          ctx.fill();
+
+          const glowGrad = ctx.createLinearGradient(0, cy + 22 - fillH, 0, cy + 22);
+          glowGrad.addColorStop(0, '#fde047');
+          glowGrad.addColorStop(1, '#10b981');
+          ctx.fillStyle = glowGrad;
+          drawRoundedRect(ctx, cx - 5, cy + 22 - fillH, 10, fillH, 3);
+          ctx.fill();
+        }
+
+        // '+' Stripe & Label
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '900 12px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('+', cx - 11, cy - 10);
+        ctx.fillStyle = '#0f172a';
+        ctx.fillText('C', cx, cy + ch / 2 + 16);
+        ctx.restore();
+      }
+
+      // 4. 3D Ceramic Load Resistor (R_L) with Color Bands
+      function draw3DResistor(ctx) {
+        const rx = PT.RL_X;
+        const yTop = PT.RAIL_T;
+        const yBot = PT.RAIL_B;
+        const cy = (yTop + yBot) / 2;
+        const rw = 22, rh = 68;
+
+        // Vertical leads
+        draw3DTrack(ctx, [{ x: rx, y: yTop }, { x: rx, y: cy - rh / 2 }], '#10b981', 4);
+        draw3DTrack(ctx, [{ x: rx, y: cy + rh / 2 }, { x: rx, y: yBot }], '#10b981', 4);
+
+        // Shadow
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.16)';
+        drawRoundedRect(ctx, rx - rw / 2 + 4, cy - rh / 2 + 5, rw, rh, 9);
+        ctx.fill();
+
+        // 3D Ceramic Body
+        const resGrad = ctx.createLinearGradient(rx - rw / 2, 0, rx + rw / 2, 0);
+        resGrad.addColorStop(0, '#d6b48a');
+        resGrad.addColorStop(0.35, '#fef3c7');
+        resGrad.addColorStop(0.75, '#e7c697');
+        resGrad.addColorStop(1, '#b48a5a');
+        ctx.fillStyle = resGrad;
+        drawRoundedRect(ctx, rx - rw / 2, cy - rh / 2, rw, rh, 9);
+        ctx.fill();
+
+        // Realistic Color Bands (Brown, Black, Red, Gold)
+        const bands = ['#78350f', '#0f172a', '#ef4444', '#f59e0b'];
+        bands.forEach(function (col, idx) {
+          ctx.fillStyle = col;
+          ctx.fillRect(rx - rw / 2 + 1, cy - 22 + idx * 12, rw - 2, 5.5);
+        });
+
+        // Labels + / - and RL
+        ctx.fillStyle = '#059669';
+        ctx.font = '900 15px system-ui, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText('+', rx - 15, cy - 26);
+        ctx.fillStyle = '#64748b';
+        ctx.fillText('-', rx - 15, cy + 36);
+        ctx.fillStyle = '#0f172a';
+        ctx.font = '900 13px system-ui, sans-serif';
+        ctx.fillText('RL', rx - 15, cy + 4);
+      }
+
+      // 5. Lively 3D Glass Bulb / LED on the Load Rail (Flickers on Pulsating DC, Steady Gold on Filtered DC!)
+      function draw3DLoadBulb(ctx, dcLevel) {
+        const bx = PT.BULB_X;
+        const yTop = PT.RAIL_T;
+        const yBot = PT.RAIL_B;
+        const cy = (yTop + yBot) / 2;
+
+        // Parallel rail connections to Bulb
+        draw3DTrack(ctx, [{ x: PT.RL_X, y: yTop }, { x: bx, y: yTop }, { x: bx, y: cy - 22 }], '#10b981', 3.5);
+        draw3DTrack(ctx, [{ x: PT.RL_X, y: yBot }, { x: bx, y: yBot }, { x: bx, y: cy + 28 }], '#10b981', 3.5);
+
+        ctx.save();
+        // Warm Golden Light Rays proportional to real-time DC output
+        const brightness = Math.pow(dcLevel, 0.85);
+        if (brightness > 0.08) {
+          const glowR = 26 + brightness * 38;
+          const halo = ctx.createRadialGradient(bx, cy - 4, 4, bx, cy - 4, glowR);
+          halo.addColorStop(0, 'rgba(253, 224, 71, ' + (0.85 * brightness) + ')');
+          halo.addColorStop(0.5, 'rgba(251, 146, 60, ' + (0.45 * brightness) + ')');
+          halo.addColorStop(1, 'rgba(251, 146, 60, 0)');
+          ctx.fillStyle = halo;
+          ctx.beginPath();
+          ctx.arc(bx, cy - 4, glowR, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Sunburst rays
+          ctx.strokeStyle = 'rgba(245, 158, 11, ' + (0.7 * brightness) + ')';
+          ctx.lineWidth = 2.2;
+          for (let a = 0; a < 8; a++) {
+            const ang = (a / 8) * Math.PI * 2;
+            const r1 = 24;
+            const r2 = 28 + brightness * 12;
+            ctx.beginPath();
+            ctx.moveTo(bx + Math.cos(ang) * r1, cy - 4 + Math.sin(ang) * r1);
+            ctx.lineTo(bx + Math.cos(ang) * r2, cy - 4 + Math.sin(ang) * r2);
+            ctx.stroke();
+          }
+        }
+
+        // Metallic screw base
+        const baseGrad = ctx.createLinearGradient(bx - 10, 0, bx + 10, 0);
+        baseGrad.addColorStop(0, '#64748b');
+        baseGrad.addColorStop(0.5, '#e2e8f0');
+        baseGrad.addColorStop(1, '#475569');
+        ctx.fillStyle = baseGrad;
+        drawRoundedRect(ctx, bx - 9, cy + 12, 18, 15, 4);
+        ctx.fill();
+
+        // 3D Glass Bulb Globe
+        const bulbGrad = ctx.createRadialGradient(bx - 6, cy - 10, 3, bx, cy - 4, 21);
+        bulbGrad.addColorStop(0, '#ffffff');
+        bulbGrad.addColorStop(0.35, 'rgba(254, 240, 138, ' + (0.35 + 0.65 * brightness) + ')');
+        bulbGrad.addColorStop(1, 'rgba(245, 158, 11, ' + (0.18 + 0.72 * brightness) + ')');
+        ctx.fillStyle = bulbGrad;
+        ctx.beginPath();
+        ctx.arc(bx, cy - 4, 20, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.lineWidth = 1.8;
+        ctx.stroke();
+
+        // Glowing Filament
+        ctx.strokeStyle = brightness > 0.2 ? '#fffbeb' : '#94a3b8';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(bx - 5, cy + 10);
+        ctx.lineTo(bx - 5, cy - 4);
+        ctx.lineTo(bx - 2, cy - 9);
+        ctx.lineTo(bx + 2, cy - 3);
+        ctx.lineTo(bx + 5, cy - 9);
+        ctx.lineTo(bx + 5, cy + 10);
+        ctx.stroke();
+
+        ctx.restore();
+      }
+
+      // 6. Animated Downward DC Arrow beside Load
+      function drawDownwardDCIndicator(ctx) {
+        const x = PT.RL_X - 36;
+        const y = (PT.RAIL_T + PT.RAIL_B) / 2;
+        const bob = Math.sin(state.phase * 3) * 4;
+
+        ctx.save();
+        ctx.strokeStyle = '#10b981';
+        ctx.fillStyle = '#10b981';
+        ctx.lineWidth = 3;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(x, y - 22 + bob);
+        ctx.lineTo(x, y + 14 + bob);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(x - 6, y + 8 + bob);
+        ctx.lineTo(x + 6, y + 8 + bob);
+        ctx.lineTo(x, y + 19 + bob);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.font = '900 10px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('DC', x, y - 29 + bob);
+        ctx.restore();
+      }
+
+      // 7. Glowing 3D Energy Spheres with Luminous Comet Tails
+      function drawEnergySpheres(ctx, path, sphereColor) {
+        let totalLen = 0;
+        const segs = [];
+        for (let i = 0; i < path.length - 1; i++) {
+          const dx = path[i + 1].x - path[i].x;
+          const dy = path[i + 1].y - path[i].y;
+          const len = Math.hypot(dx, dy);
+          segs.push({ p1: path[i], p2: path[i + 1], len: len });
+          totalLen += len;
+        }
+
+        function sampleAt(dist) {
+          let d = ((dist % totalLen) + totalLen) % totalLen;
+          let acc = 0;
+          for (let j = 0; j < segs.length; j++) {
+            const s = segs[j];
+            if (d <= acc + s.len) {
+              const f = (d - acc) / (s.len || 1);
+              return { x: s.p1.x + (s.p2.x - s.p1.x) * f, y: s.p1.y + (s.p2.y - s.p1.y) * f };
+            }
+            acc += s.len;
+          }
+          return path[0];
+        }
+
+        const spacing = 54;
+        const count = Math.floor(totalLen / spacing);
+        const offset = (state.particleT * spacing) % spacing;
+
+        for (let i = 0; i < count; i++) {
+          const headDist = i * spacing + offset;
+          // Comet tail (3 trailing dots)
+          for (let t = 3; t >= 1; t--) {
+            const tp = sampleAt(headDist - t * 5.5);
+            ctx.fillStyle = sphereColor;
+            ctx.globalAlpha = 0.25 * (4 - t) / 3;
+            ctx.beginPath();
+            ctx.arc(tp.x, tp.y, 4.5 - t * 0.7, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.globalAlpha = 1;
+
+          // Bright 3D Sphere Head
+          const hp = sampleAt(headDist);
+          ctx.fillStyle = sphereColor;
+          ctx.beginPath();
+          ctx.arc(hp.x, hp.y, 5.2, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Glossy white highlight dot
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(hp.x - 1.5, hp.y - 1.5, 2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // 8. 3D Solder Pad Junctions
+      function drawSolderNode(ctx, pt, label, ox, oy) {
+        ctx.fillStyle = '#94a3b8';
+        ctx.beginPath(); ctx.arc(pt.x, pt.y + 2, 6, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath(); ctx.arc(pt.x, pt.y, 5.5, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.fillStyle = '#0f172a';
+        ctx.font = '900 12px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(label, pt.x + ox, pt.y + oy);
+      }
+
+      // MAIN 3D CIRCUIT RENDER CALL
+      function renderCircuit() {
+        const ctx = cCtx;
+        const cw = circuitCanvas.width;
+        const ch = circuitCanvas.height;
+        ctx.clearRect(0, 0, cw, ch);
+
+        ctx.save();
+        // Uniformly scale virtual 700x460 board to fit mobile or desktop canvas cleanly
+        const scale = Math.min(cw / BOARD_W, ch / BOARD_H);
+        const ox = (cw - BOARD_W * scale) / 2;
+        const oy = (ch - BOARD_H * scale) / 2;
+        ctx.translate(ox, oy);
+        ctx.scale(scale, scale);
+
+        const pos = isPosHalf();
+        const dcLevel = getDCLevel(state.phase);
+        const acTrackCol = pos ? '#0284c7' : '#ff6b00';
+        const dcTrackCol = '#10b981';
+        const offTrackCol = '#cbd5e1';
+
+        // 1. 3D PCB Platform
+        draw3DBoardPlatform(ctx);
+
+        // 2. AC Upper & Lower Tracks
+        draw3DTrack(ctx, [PT.AC_TOP, { x: PT.AC_TOP.x, y: PT.N_TOP.y }, PT.N_TOP], acTrackCol, 4.5);
+        draw3DTrack(ctx, [PT.AC_BOT, { x: PT.AC_BOT.x, y: PT.N_BOT.y }, PT.N_BOT], acTrackCol, 4.5);
+
+        // 3. Top DC Rail (+): N_RGT -> RL Top
+        draw3DTrack(ctx, [PT.N_RGT, { x: PT.RL_X, y: PT.RAIL_T }], dcTrackCol, 4.5);
+
+        // 4. Bottom DC Return Rail (-) with Clean 3D Insulated Jumper Arch over Lower AC Track (y = 348)
+        draw3DTrack(ctx, [
+          { x: PT.RL_X, y: PT.RAIL_B },
+          { x: PT.RET_X, y: PT.RAIL_B },
+          { x: PT.RET_X, y: PT.N_BOT.y + 12 }
+        ], dcTrackCol, 4.5);
+
+        // 3D Insulated Jumper Arch
+        ctx.save();
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 9;
+        ctx.beginPath();
+        ctx.arc(PT.RET_X, PT.N_BOT.y, 12, Math.PI * 0.5, -Math.PI * 0.5, false);
+        ctx.stroke();
+        ctx.strokeStyle = dcTrackCol;
+        ctx.lineWidth = 4.5;
+        ctx.beginPath();
+        ctx.arc(PT.RET_X, PT.N_BOT.y, 12, Math.PI * 0.5, -Math.PI * 0.5, false);
+        ctx.stroke();
+        ctx.restore();
+
+        draw3DTrack(ctx, [
+          { x: PT.RET_X, y: PT.N_BOT.y - 12 },
+          { x: PT.RET_X, y: PT.N_LFT.y },
+          PT.N_LFT
+        ], dcTrackCol, 4.5);
+
+        // 5. Diamond Bridge Arms
+        draw3DTrack(ctx, [PT.N_TOP, PT.N_RGT], pos ? dcTrackCol : offTrackCol, pos ? 4.5 : 3);
+        draw3DTrack(ctx, [PT.N_LFT, PT.N_BOT], pos ? dcTrackCol : offTrackCol, pos ? 4.5 : 3);
+        draw3DTrack(ctx, [PT.N_BOT, PT.N_RGT], !pos ? dcTrackCol : offTrackCol, !pos ? 4.5 : 3);
+        draw3DTrack(ctx, [PT.N_LFT, PT.N_TOP], !pos ? dcTrackCol : offTrackCol, !pos ? 4.5 : 3);
+
+        // 6. Active 3D Energy Spheres (Exact Electrical Path!)
+        if (pos) {
+          drawEnergySpheres(ctx, [
+            PT.AC_TOP, { x: PT.AC_TOP.x, y: PT.N_TOP.y }, PT.N_TOP, PT.N_RGT,
+            { x: PT.RL_X, y: PT.RAIL_T }, { x: PT.RL_X, y: PT.RAIL_B },
+            { x: PT.RET_X, y: PT.RAIL_B }, { x: PT.RET_X, y: PT.N_LFT.y },
+            PT.N_LFT, PT.N_BOT, { x: PT.AC_BOT.x, y: PT.N_BOT.y }, PT.AC_BOT
+          ], '#0284c7');
+        } else {
+          drawEnergySpheres(ctx, [
+            PT.AC_BOT, { x: PT.AC_BOT.x, y: PT.N_BOT.y }, PT.N_BOT, PT.N_RGT,
+            { x: PT.RL_X, y: PT.RAIL_T }, { x: PT.RL_X, y: PT.RAIL_B },
+            { x: PT.RET_X, y: PT.RAIL_B }, { x: PT.RET_X, y: PT.N_LFT.y },
+            PT.N_LFT, PT.N_TOP, { x: PT.AC_TOP.x, y: PT.N_TOP.y }, PT.AC_TOP
+          ], '#ff6b00');
+        }
+
+        // 7. 3D Components
+        draw3DACSource(ctx, pos);
+        draw3DDiode(ctx, PT.N_TOP, PT.N_RGT, 'D1', pos, 28, -22);
+        draw3DDiode(ctx, PT.N_LFT, PT.N_BOT, 'D2', pos, -32, 22);
+        draw3DDiode(ctx, PT.N_BOT, PT.N_RGT, 'D3', !pos, 28, 22);
+        draw3DDiode(ctx, PT.N_LFT, PT.N_TOP, 'D4', !pos, -32, -22);
+
+        draw3DCapacitor(ctx, dcLevel);
+        draw3DResistor(ctx);
+        draw3DLoadBulb(ctx, dcLevel);
+        drawDownwardDCIndicator(ctx);
+
+        // 8. Solder Nodes
+        drawSolderNode(ctx, PT.N_TOP, 'A', 0, -16);
+        drawSolderNode(ctx, PT.N_BOT, 'B', 0, 22);
+        drawSolderNode(ctx, PT.N_RGT, 'DC (+)', 0, -16);
+        drawSolderNode(ctx, PT.N_LFT, 'DC (-)', 0, -16);
+
+        ctx.restore();
+      }
+
+      // =======================================================================
+      // 8. BRIGHT-THEME DUAL OSCILLOSCOPE WAVEFORMS
+      // =======================================================================
+      function drawScopeGrid(ctx, w, h, zeroY) {
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.lineWidth = 1;
+        const cols = 8, rows = 4;
+        for (let i = 1; i < cols; i++) {
+          const x = (i / cols) * w;
+          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+        }
+        for (let j = 1; j < rows; j++) {
+          const y = (j / rows) * h;
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+        }
+
+        // Zero axis
+        ctx.strokeStyle = '#94a3b8';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(0, zeroY); ctx.lineTo(w, zeroY); ctx.stroke();
+      }
+
+      function renderWaveforms() {
+        const totalRad = Math.PI * 4;
+        const steps = 180;
+        const normPhase = ((state.phase % totalRad) + totalRad) % totalRad;
+
+        // --- AC INPUT OSCILLOSCOPE ---
+        const w1 = acCanvas.width, h1 = acCanvas.height;
+        const midY = h1 * 0.5, amp1 = h1 * 0.36;
+        drawScopeGrid(acCtx, w1, h1, midY);
+
+        for (let i = 0; i < steps; i++) {
+          const t1 = (i / steps) * totalRad;
+          const t2 = ((i + 1) / steps) * totalRad;
+          const x1 = (i / steps) * w1;
+          const x2 = ((i + 1) / steps) * w1;
+          const y1 = midY - Math.sin(t1) * amp1;
+          const y2 = midY - Math.sin(t2) * amp1;
+
+          acCtx.strokeStyle = Math.sin((t1 + t2) / 2) >= 0 ? '#0284c7' : '#ff6b00';
+          acCtx.lineWidth = Math.max(2.5, h1 * 0.028);
+          acCtx.beginPath();
+          acCtx.moveTo(x1, y1);
+          acCtx.lineTo(x2, y2);
+          acCtx.stroke();
+        }
+
+        const sinVal = Math.sin(normPhase);
+        const dotX1 = (normPhase / totalRad) * w1;
+        const dotY1 = midY - sinVal * amp1;
+
+        acCtx.fillStyle = sinVal >= 0 ? '#0284c7' : '#ff6b00';
+        acCtx.beginPath(); acCtx.arc(dotX1, dotY1, Math.max(5.5, h1 * 0.055), 0, Math.PI * 2); acCtx.fill();
+        acCtx.fillStyle = '#ffffff';
+        acCtx.beginPath(); acCtx.arc(dotX1, dotY1, Math.max(2.2, h1 * 0.022), 0, Math.PI * 2); acCtx.fill();
+
+        document.getElementById('acReadout').textContent = (sinVal >= 0 ? '+' : '') + sinVal.toFixed(2) + ' Vp';
+
+        // --- DC OUTPUT OSCILLOSCOPE ---
+        const w2 = dcCanvas.width, h2 = dcCanvas.height;
+        const baseY = h2 * 0.84, amp2 = h2 * 0.68;
+        drawScopeGrid(dcCtx, w2, h2, baseY);
+
+        // Highlighted Ripple Band + Faint Pulsating Reference when Filter Cap is ON
+        if (state.capOn) {
+          const minY = baseY - amp2 * 0.78;
+          const maxY = baseY - amp2;
+          dcCtx.fillStyle = 'rgba(16, 185, 129, 0.14)';
+          dcCtx.fillRect(0, maxY, w2, minY - maxY);
+
+          dcCtx.strokeStyle = 'rgba(16, 185, 129, 0.28)';
+          dcCtx.lineWidth = Math.max(1.5, h2 * 0.015);
+          dcCtx.beginPath();
+          for (let i = 0; i <= steps; i++) {
+            const th = (i / steps) * totalRad;
+            const x = (i / steps) * w2;
+            const y = baseY - Math.abs(Math.sin(th)) * amp2;
+            if (i === 0) dcCtx.moveTo(x, y); else dcCtx.lineTo(x, y);
+          }
+          dcCtx.stroke();
+        }
+
+        // Main DC Output Curve
+        dcCtx.strokeStyle = '#10b981';
+        dcCtx.lineWidth = Math.max(3, h2 * 0.032);
+        dcCtx.beginPath();
+        for (let i = 0; i <= steps; i++) {
+          const th = (i / steps) * totalRad;
+          const x = (i / steps) * w2;
+          const y = baseY - getDCLevel(th) * amp2;
+          if (i === 0) dcCtx.moveTo(x, y); else dcCtx.lineTo(x, y);
+        }
+        dcCtx.stroke();
+
+        // Live Tracer Dot
+        const dotX2 = (normPhase / totalRad) * w2;
+        const dotY2 = baseY - getDCLevel(normPhase) * amp2;
+
+        dcCtx.fillStyle = '#059669';
+        dcCtx.beginPath(); dcCtx.arc(dotX2, dotY2, Math.max(5.5, h2 * 0.055), 0, Math.PI * 2); dcCtx.fill();
+        dcCtx.fillStyle = '#ffffff';
+        dcCtx.beginPath(); dcCtx.arc(dotX2, dotY2, Math.max(2.2, h2 * 0.022), 0, Math.PI * 2); dcCtx.fill();
+      }
+
+      // =======================================================================
+      // 9. ANIMATION LOOP
+      // =======================================================================
+      function tick(ts) {
+        if (!state.lastTime) state.lastTime = ts;
+        const dt = Math.min((ts - state.lastTime) / 1000, 0.05);
+        state.lastTime = ts;
+
+        if (state.isPlaying) {
+          state.phase += 1.65 * state.speed * dt;
+          if (state.cycleMode === 'pos') {
+            if (state.phase % (Math.PI * 2) >= Math.PI) state.phase = 0.02;
+          } else if (state.cycleMode === 'neg') {
+            if (state.phase % (Math.PI * 2) < Math.PI) state.phase = Math.PI + 0.02;
+          }
+          state.particleT = (state.particleT + dt * 1.55 * state.speed) % 1;
+        }
+
+        updateLiveBanner(isPosHalf(), false);
+        renderCircuit();
+        renderWaveforms();
+
+        requestAnimationFrame(tick);
+      }
+
+      // Initial startup
+      applyTiltTransform();
+      updateStaticText();
+      updateLiveBanner(isPosHalf(), true);
+      requestAnimationFrame(tick);
+    });
+  </script>
+</body>
+</html>
+```
